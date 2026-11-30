@@ -1,0 +1,9 @@
+body{font-size:16px;background:#f8faf8;color:#163b3f}
+main{max-width:1440px}.view-nav{margin-bottom:18px}.view-nav a,.sections,main>p>a{color:#175d65;font-weight:600;text-underline-offset:4px}
+.controls,.toolbar{font-size:15px}.case-head small,.metric,.metrics,.doors,.legend,.tip,.note,details{font-size:14px}
+.load-status{position:fixed;right:12px;bottom:12px;z-index:20;padding:7px 12px;background:#eaf4f2;border:1px solid #abc9c5;color:#153e40;border-radius:6px;font-size:14px}
+.load-status[hidden]{display:none}.load-status button{font-size:14px;padding:3px 7px}
+.embedded body{background:transparent}.embedded main{padding:0 2px 2px;max-width:none}
+.embedded .view-nav,.embedded header,.embedded main>h1,.embedded main>#spec,.embedded main>#spec+p{display:none}
+.embedded .controls,.embedded .toolbar{margin-top:0}.embedded .load-status{position:absolute;top:61px;bottom:auto;right:2px;pointer-events:none}.embedded .load-status button{pointer-events:auto}
+@media(max-width:650px){.view-nav{margin-bottom:10px}.toolbar{gap:6px}.legend{flex-wrap:wrap}.embedded .load-status{top:110px}}
