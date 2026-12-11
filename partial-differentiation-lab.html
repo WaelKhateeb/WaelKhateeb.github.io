@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#082c50">
+<title>Partial Differentiation Lab · MA102</title>
+<style>
+:root{--navy:#082c50;--blue:#17659b;--blue2:#0b4b79;--light:#d9ebf8;--pale:#edf5fb;--yellow:#ffdf40;--orange:#a65200;--ink:#12344d;--muted:#456278;--line:#b8cfdf;--white:#fff;--green:#216c50;--shadow:0 8px 24px #082c5010}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f8fc;color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button,a,select,input{touch-action:manipulation}button{cursor:pointer}a{color:var(--blue2);text-underline-offset:3px}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c47d00;outline-offset:4px}.skip{position:absolute;left:12px;top:-80px;background:var(--yellow);padding:12px;z-index:20}.skip:focus{top:10px}.top{background:var(--navy);color:#fff;padding:20px max(24px,calc((100vw - 1180px)/2)) 30px}.topline{display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:800;letter-spacing:.03em;font-size:14px}.top a{color:#d2eafb;font-size:14px}.eyebrow{color:var(--yellow);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin:24px 0 6px}h1{font-size:clamp(29px,4vw,42px);line-height:1.13;letter-spacing:-.03em;margin:0 0 12px}.intro{max-width:760px;margin:0;color:#dcecf7;font-size:17px}.shell{max-width:1180px;margin:auto;padding:24px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 24px}.tab{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px;display:flex;gap:12px;align-items:center;color:var(--navy);text-align:left;font-weight:750;box-shadow:var(--shadow)}.tab small{display:block;font-size:12px;color:var(--muted);font-weight:500}.tab .num{background:var(--pale);border-radius:8px;padding:5px 8px;font-size:13px}.tab[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}.tab[aria-selected=true] small{color:#e4f2fc}.tab[aria-selected=true] .num{background:var(--yellow);color:var(--navy)}[hidden]{display:none!important}.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:18px}.section-head h2{font-size:27px;line-height:1.2;margin:0 0 7px;letter-spacing:-.02em}.section-head p{margin:0;color:var(--muted);max-width:760px}.badge{background:var(--light);color:var(--blue2);font-size:12px;padding:6px 10px;border-radius:6px;white-space:nowrap;font-weight:750}.grid{display:grid;grid-template-columns:minmax(290px,.77fr) minmax(0,1.23fr);gap:20px;align-items:start}.card{background:#fff;border:1px solid #d4e1ec;border-radius:16px;padding:22px;box-shadow:var(--shadow)}.card h3{font-size:18px;line-height:1.25;margin:0 0 15px}.card p{margin:10px 0 0}.card .sub{color:var(--muted);font-size:14px}.formula{font-size:25px;color:var(--navy);margin:6px 0 20px;min-height:40px}math{font-family:"Cambria Math","STIX Two Math",serif}math[display=block]{margin:8px 0}.control{margin:23px 0}.control label,.select-label{font-weight:700;display:block;margin-bottom:7px}.labelrow{display:flex;justify-content:space-between;gap:12px;align-items:center}.labelrow label{margin:0}.readout{background:var(--pale);border:1px solid var(--line);border-radius:6px;padding:3px 8px;min-width:82px;text-align:center;font-variant-numeric:tabular-nums;font-size:14px;font-weight:700}.control input[type=range]{width:100%;accent-color:var(--blue);margin:13px 0 4px;min-height:24px}.range-labels{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;color:var(--navy);background:#fff}.explain{background:var(--light);border-left:4px solid var(--blue);padding:15px;border-radius:0 10px 10px 0;font-size:14px}.explain strong{color:var(--navy)}.explain p{margin:0}.explain p+p{margin-top:8px}.figure{margin:0}.figure svg{width:100%;height:auto;display:block;background:var(--pale);border-radius:10px}.figure figcaption{font-size:13px;color:var(--muted);margin-top:9px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.metric{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}.metric h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}.metric .equation{font-size:20px;min-height:44px;display:flex;align-items:center}.metric .answer{font-size:20px;font-weight:800;color:var(--blue2);line-height:1.25;font-variant-numeric:tabular-nums;margin:8px 0}.metric .detail{font-size:12px;color:var(--muted)}.wide{margin-top:20px}.compact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.small-change{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}.small-change h3{margin:0 0 8px;font-size:18px}.small-change p{margin:8px 0;font-size:14px}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.button{border:1px solid var(--line);border-radius:8px;padding:9px 13px;color:var(--navy);background:#fff;font-weight:700;font-size:14px}.button.primary{background:var(--blue);border-color:var(--blue);color:#fff}.button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.prediction{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.prediction div{background:var(--pale);border-radius:8px;padding:12px}.prediction span{font-size:12px;display:block;color:var(--muted)}.prediction strong{font-size:20px;display:block;color:var(--navy)}.challenge{background:var(--yellow);border-radius:14px;padding:20px;color:var(--navy)}.challenge h3{font-size:17px;margin:0 0 8px}.challenge p{font-size:14px;margin:8px 0}.challenge button{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:9px 13px;font-size:13px;font-weight:700;margin-top:10px}.reveal{border-top:1px solid #ad8c22;padding-top:12px;margin-top:15px!important}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0}.legend span{display:flex;align-items:center;gap:6px}.swatch{width:22px;height:3px;background:var(--blue);display:inline-block}.swatch.orange{background:var(--orange)}.swatch.dashed{height:0;border-top:3px dashed #2f3543;background:transparent}.cross-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.cross-grid .card{padding:18px}.cross-grid h3{font-size:16px;margin-bottom:6px}.cross-grid .formula{font-size:18px;margin:5px 0 10px;min-height:25px}.critical{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.critical .title{font-size:21px;font-weight:800;margin:0 0 5px}.critical p{font-size:14px}.critical .mathrow{font-size:20px;margin:14px 0}.critical .mini{border-left:4px solid var(--blue);padding-left:16px}.note{font-size:12px;color:var(--muted)}.footer{border-top:1px solid var(--line);padding:25px 0 8px;margin-top:32px;color:var(--muted);font-size:13px}.links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-bottom:10px}.footer p{margin:8px 0}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.live-status{font-size:14px;margin:12px 0 0;color:var(--blue2);font-weight:650}.surface-choice{margin-bottom:18px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(3,1fr)}.section-head{display:block}.badge{display:inline-block;margin-top:10px}.top{padding:20px 24px 28px}.compact-grid{grid-template-columns:1fr}.figure svg{max-height:440px}.card{padding:19px}}
+@media(max-width:620px){.shell{padding:18px 14px}.top{padding:18px 18px 24px}.topline{align-items:flex-start}.brand{font-size:12px}.top a{font-size:12px}.tabs{gap:6px}.tab{padding:11px 9px;display:block;font-size:12px;border-radius:9px;line-height:1.3}.tab .num{display:none}.tab small{font-size:10px;margin-top:4px}.metrics{grid-template-columns:1fr}.metric{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;padding:14px}.metric h4{grid-column:1/-1}.metric .equation{min-height:34px}.metric .answer{font-size:20px}.metric .detail{grid-column:1/-1}.cross-grid,.critical{grid-template-columns:1fr}.section-head h2{font-size:24px}.card h3{font-size:17px}.prediction strong{font-size:18px}.legend{gap:9px;font-size:11px}.critical .mini{padding-top:3px}.links{display:grid;gap:8px}.intro{font-size:15px}.control{margin:19px 0}.surface-choice{margin-top:2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#lab">Skip to the interactive lab</a>
+<header class="top">
+  <div class="topline"><div class="brand">EAU · ADVANCED MATHEMATICS MA102</div><a href="https://waelkhateeb.github.io/teaching.html">Back to teaching resources</a></div>
+  <p class="eyebrow">Lecture 2 · Explore, predict, explain</p>
+  <h1>One input changes.<br>The others stay fixed.</h1>
+  <p class="intro">See what partial derivatives measure in a tank, a gas cylinder, and a mathematical surface. Move one slider at a time and connect each formula to the picture.</p>
+</header>
+<main id="lab" class="shell">
+  <div class="tabs" role="tablist" aria-label="Choose a lab module">
+    <button class="tab" id="tab-cylinder" role="tab" aria-selected="true" aria-controls="panel-cylinder" tabindex="0" data-module="cylinder"><span class="num">01</span><span>Cylinder<small>Volume sensitivity</small></span></button>
+    <button class="tab" id="tab-gas" role="tab" aria-selected="false" aria-controls="panel-gas" tabindex="-1" data-module="gas"><span class="num">02</span><span>Ideal gas<small>Pressure sensitivity</small></span></button>
+    <button class="tab" id="tab-surface" role="tab" aria-selected="false" aria-controls="panel-surface" tabindex="-1" data-module="surface"><span class="num">03</span><span>Surfaces<small>Slopes &amp; critical points</small></span></button>
+  </div>
+
+  <section id="panel-cylinder" role="tabpanel" aria-labelledby="tab-cylinder">
+    <div class="section-head"><div><h2>A tank: wider or taller?</h2><p>The same volume formula gives two different sensitivities. Each one describes a particular change to the design.</p></div><span class="badge">Geometry · SI units</span></div>
+    <div class="grid">
+      <div class="card">
+        <h3>Set the cylinder dimensions</h3>
+        <div class="formula"><math aria-label="V equals pi r squared h"><mi>V</mi><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mi>h</mi></math></div>
+        <div class="control"><div class="labelrow"><label for="radius">Radius, <i>r</i></label><output class="readout" for="radius" id="radius-out">2.00 m</output></div><input id="radius" type="range" min="0.5" max="3" step="0.05" value="2"><div class="range-labels"><span>0.50 m</span><span>3.00 m</span></div></div>
+        <div class="control"><div class="labelrow"><label for="height">Height, <i>h</i></label><output class="readout" for="height" id="height-out">4.00 m</output></div><input id="height" type="range" min="1" max="6" step="0.05" value="4"><div class="range-labels"><span>1.00 m</span><span>6.00 m</span></div></div>
+        <div class="explain"><p><strong>For the radius derivative:</strong> change <i>r</i> while <i>h</i> stays fixed.</p><p><strong>For the height derivative:</strong> change <i>h</i> while <i>r</i> stays fixed.</p><p>A fixed variable still contributes to the coefficient. It is not set to zero.</p></div>
+      </div>
+      <div class="card"><figure class="figure"><svg id="cylinder-figure" viewBox="0 0 520 390" role="img" aria-label="Cylinder schematic with radius and height dimensions"></svg><figcaption>Projected cylinder schematic. Radius and height use the same length scale before projection; the circular ends appear as ellipses.</figcaption></figure></div>
+    </div>
+    <div class="metrics" aria-label="Cylinder results">
+      <article class="metric"><h4>Volume</h4><div class="equation"><math><mi>V</mi><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mi>h</mi></math></div><div class="answer" id="volume-result"></div><div class="detail">The amount of space inside the tank.</div></article>
+      <article class="metric"><h4>Radius sensitivity</h4><div class="equation"><math aria-label="partial V by partial r equals two pi r h"><mfrac><mrow><mo>∂</mo><mi>V</mi></mrow><mrow><mo>∂</mo><mi>r</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi><mi>h</mi></math></div><div class="answer" id="radius-result"></div><div class="detail">Volume change per metre of radius, with height fixed.</div></article>
+      <article class="metric"><h4>Height sensitivity</h4><div class="equation"><math aria-label="partial V by partial h equals pi r squared"><mfrac><mrow><mo>∂</mo><mi>V</mi></mrow><mrow><mo>∂</mo><mi>h</mi></mrow></mfrac><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></math></div><div class="answer" id="height-result"></div><div class="detail">Volume change per metre of height, with radius fixed.</div></article>
+    </div>
+    <div class="compact-grid wide">
+      <article class="small-change"><h3>Use a derivative to predict a small change</h3><p>Start from the dimensions above. Compare a tangent prediction with the exact volume change.</p><div class="buttons" aria-label="Choose the small change"><button class="button" id="change-radius" aria-pressed="true">Add 0.10 m to radius</button><button class="button" id="change-height" aria-pressed="false">Add 0.10 m to height</button></div><div class="formula" id="small-formula"></div><p id="small-fixed"></p><div class="prediction"><div><span>Derivative prediction</span><strong id="small-prediction"></strong></div><div><span>Exact change</span><strong id="small-exact"></strong></div></div><p class="note" id="small-note"></p></article>
+      <article class="challenge"><h3>Try it before revealing</h3><p>Keep the height fixed. If you double the radius, does the volume double, or does it become four times as large? What happens to the radius sensitivity?</p><button class="reveal-button" aria-expanded="false" aria-controls="cylinder-reveal">Reveal explanation</button><p id="cylinder-reveal" class="reveal" hidden>Volume becomes four times as large because it depends on the square of the radius. The radius sensitivity doubles because <math><mn>2</mn><mi>π</mi><mi>r</mi><mi>h</mi></math> is linear in the radius. A derivative describes a local rate, so it should not be used as an exact prediction for a large radius change.</p></article>
+    </div>
+  </section>
+
+  <section id="panel-gas" role="tabpanel" aria-labelledby="tab-gas" hidden>
+    <div class="section-head"><div><h2>A gas cylinder: warmer or larger?</h2><p>Pressure depends on temperature and volume. The sign of each partial derivative tells you which way pressure changes.</p></div><span class="badge">Thermodynamics · Ideal-gas model</span></div>
+    <div class="grid">
+      <div class="card">
+        <h3>A fixed mass of dry air</h3>
+        <div class="formula"><math aria-label="p equals m R T over V"><mi>p</mi><mo>=</mo><mfrac><mrow><mi>m</mi><mi>R</mi><mi>T</mi></mrow><mi>V</mi></mfrac></math></div>
+        <p class="sub"><strong>Mass:</strong> 0.020 kg &nbsp;·&nbsp; <strong>Gas-specific constant:</strong> <math><mi>R</mi><mo>=</mo><mn>287</mn><mfrac><mtext>J</mtext><mrow><mtext>kg</mtext><mo>·</mo><mtext>K</mtext></mrow></mfrac></math>. Here <i>R</i> is the specific constant for air, not the universal molar gas constant.</p>
+        <div class="control"><div class="labelrow"><label for="temperature">Absolute temperature, <i>T</i></label><output class="readout" for="temperature" id="temperature-out">300 K</output></div><input id="temperature" type="range" min="250" max="650" step="5" value="300"><div class="range-labels"><span>250 K</span><span>650 K</span></div></div>
+        <div class="control"><div class="labelrow"><label for="gas-volume">Volume, <i>V</i></label><output class="readout" for="gas-volume" id="gas-volume-out">0.060 m³</output></div><input id="gas-volume" type="range" min="0.02" max="0.12" step="0.001" value="0.06"><div class="range-labels"><span>0.020 m³</span><span>0.120 m³</span></div></div>
+        <div class="explain"><p><strong>Temperature derivative:</strong> move the temperature slider and keep volume fixed.</p><p><strong>Volume derivative:</strong> move the volume slider and keep temperature fixed.</p><p>Temperature must be in kelvin. The model gives absolute pressure.</p></div>
+      </div>
+      <div class="card"><figure class="figure"><svg id="gas-figure" viewBox="0 0 520 370" role="img" aria-label="Gas cylinder with variable piston position and a pressure scale"></svg><figcaption>The piston position represents volume at a fixed cross-sectional area of 0.10 m². The pressure bar is linear. Dots are a schematic of a fixed gas mass, not a molecular simulation.</figcaption></figure></div>
+    </div>
+    <div class="metrics" aria-label="Ideal gas results">
+      <article class="metric"><h4>Absolute pressure</h4><div class="equation"><math><mi>p</mi><mo>=</mo><mfrac><mrow><mi>m</mi><mi>R</mi><mi>T</mi></mrow><mi>V</mi></mfrac></math></div><div class="answer" id="pressure-result"></div><div class="detail" id="pressure-kpa"></div></article>
+      <article class="metric"><h4>Temperature sensitivity</h4><div class="equation"><math aria-label="partial p by partial T equals m R over V"><mfrac><mrow><mo>∂</mo><mi>p</mi></mrow><mrow><mo>∂</mo><mi>T</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>m</mi><mi>R</mi></mrow><mi>V</mi></mfrac></math></div><div class="answer" id="temperature-result"></div><div class="detail">Positive: pressure rises when temperature rises at fixed volume.</div></article>
+      <article class="metric"><h4>Volume sensitivity</h4><div class="equation"><math aria-label="partial p by partial V equals negative m R T over V squared"><mfrac><mrow><mo>∂</mo><mi>p</mi></mrow><mrow><mo>∂</mo><mi>V</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mrow><mi>m</mi><mi>R</mi><mi>T</mi></mrow><msup><mi>V</mi><mn>2</mn></msup></mfrac></math></div><div class="answer" id="gas-volume-result"></div><div class="detail">Negative: pressure falls when volume rises at fixed temperature.</div></article>
+    </div>
+    <div class="compact-grid wide"><article class="small-change"><h3>Read the signs as an engineering story</h3><p>At fixed volume, heating raises pressure. At fixed temperature, expanding the gas lowers pressure.</p><p><strong>Each partial derivative describes one controlled experiment.</strong> If both temperature and volume change, neither partial derivative alone gives the full pressure change.</p><p class="note">This is an equilibrium ideal-gas model. It does not simulate a moving piston, heat transfer, airflow, or real-gas effects.</p></article><article class="challenge"><h3>Try it before revealing</h3><p>Double both the absolute temperature and the volume. What happens to pressure? Why is “temperature rises, so pressure must rise” incomplete?</p><button class="reveal-button" aria-expanded="false" aria-controls="gas-reveal">Reveal explanation</button><p id="gas-reveal" class="reveal" hidden>Pressure stays the same: the numerator and denominator both double. The positive temperature partial derivative assumes volume is fixed. That assumption does not hold in this two-input change.</p></article></div>
+  </section>
+
+  <section id="panel-surface" role="tabpanel" aria-labelledby="tab-surface" hidden>
+    <div class="section-head"><div><h2>A surface has more than one slope</h2><p>Freeze one coordinate to get a curve. Its tangent slope is the corresponding partial derivative.</p></div><span class="badge">Geometry · Critical points</span></div>
+    <div class="grid">
+      <div class="card">
+        <div class="surface-choice"><label for="surface-model" class="select-label">Choose a surface</label><select id="surface-model"><option value="bowl">Bowl: f = x² + y²</option><option value="saddle">Saddle: f = x² − y²</option><option value="shifted">Shifted bowl: f = (x − 1)² + (y − 2)²</option></select></div>
+        <div class="formula" id="surface-formula"></div>
+        <div class="control"><div class="labelrow"><label for="surface-x">Selected <i>x</i></label><output class="readout" for="surface-x" id="surface-x-out">1.00</output></div><input id="surface-x" type="range" min="-2" max="2" step="0.05" value="1"><div class="range-labels"><span id="x-min">−2</span><span id="x-max">2</span></div></div>
+        <div class="control"><div class="labelrow"><label for="surface-y">Selected <i>y</i></label><output class="readout" for="surface-y" id="surface-y-out">0.50</output></div><input id="surface-y" type="range" min="-2" max="2" step="0.05" value="0.5"><div class="range-labels"><span id="y-min">−2</span><span id="y-max">2</span></div></div>
+        <button class="button primary" id="go-stationary">Go to the stationary point</button>
+        <p class="live-status" id="surface-status"></p>
+        <div class="explain" style="margin-top:17px"><p><strong>Blue curve:</strong> change <i>x</i> with <i>y</i> fixed.</p><p><strong>Orange curve:</strong> change <i>y</i> with <i>x</i> fixed.</p><p>The dashed straight lines are tangents at the selected point. Compare their slopes in the two plots below.</p></div>
+      </div>
+      <div class="card"><figure class="figure"><svg id="surface-figure" viewBox="0 0 600 390" role="img" aria-label="Wireframe function surface with two fixed-variable cross sections"></svg><div class="legend"><span><i class="swatch"></i>Vary x, hold y fixed</span><span><i class="swatch orange"></i>Vary y, hold x fixed</span><span><i class="swatch dashed"></i>Tangent</span></div><figcaption>Exact function values sampled on a wireframe, shown in a fixed affine projection. This mathematical surface is an illustration of a field; it is not a CFD simulation.</figcaption></figure></div>
+    </div>
+    <div class="metrics" aria-label="Surface results">
+      <article class="metric"><h4>Function value</h4><div class="equation"><math><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math></div><div class="answer" id="surface-value"></div><div class="detail">Height of the selected point on the surface.</div></article>
+      <article class="metric"><h4>Slope when x changes</h4><div class="equation" id="surface-fx-formula"></div><div class="answer" id="surface-fx"></div><div class="detail" id="surface-fx-sign"></div></article>
+      <article class="metric"><h4>Slope when y changes</h4><div class="equation" id="surface-fy-formula"></div><div class="answer" id="surface-fy"></div><div class="detail" id="surface-fy-sign"></div></article>
+    </div>
+    <div class="cross-grid">
+      <article class="card"><h3>Cut 1 · Keep <i>y</i> fixed</h3><div class="formula" id="cross-x-formula"></div><figure class="figure"><svg id="cross-x" viewBox="0 0 440 250" role="img" aria-label="Cross section as x varies with y fixed, including the tangent"></svg><figcaption id="cross-x-caption"></figcaption></figure></article>
+      <article class="card"><h3>Cut 2 · Keep <i>x</i> fixed</h3><div class="formula" id="cross-y-formula"></div><figure class="figure"><svg id="cross-y" viewBox="0 0 440 250" role="img" aria-label="Cross section as y varies with x fixed, including the tangent"></svg><figcaption id="cross-y-caption"></figcaption></figure></article>
+    </div>
+    <div class="card wide critical"><div><h3>Classify the stationary point</h3><p class="title" id="critical-title"></p><p id="critical-explanation"></p><div class="mathrow" id="critical-derivatives"></div><p class="note">A stationary point has both first partial derivatives equal to zero. That condition alone does not decide whether it is a minimum, maximum, or saddle.</p></div><div class="mini"><h3>Second-derivative check</h3><div class="formula"><math aria-label="Delta equals f x y squared minus f x x times f y y"><mi>Δ</mi><mo>=</mo><msup><msub><mi>f</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mn>2</mn></msup><mo>−</mo><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><msub><mi>f</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub></math></div><p id="critical-test"></p><p class="note">These polynomial functions have continuous second partial derivatives, so the usual second-derivative test applies.</p></div></div>
+    <article class="challenge wide"><h3>Try it before revealing</h3><p>Both the bowl and the saddle have zero first partial derivatives at their stationary point. Why is only one a minimum? Go to the stationary point and compare the two cross sections.</p><button class="reveal-button" aria-expanded="false" aria-controls="surface-reveal">Reveal explanation</button><p id="surface-reveal" class="reveal" hidden>For the bowl, both coordinate cross sections curve upward and every nearby value is at least the central value. For the saddle, the x cross section curves upward while the y cross section curves downward. Nearby values occur both above and below the stationary value. Zero slope does not mean a minimum.</p></article>
+  </section>
+  <footer class="footer"><div class="links"><a href="https://waelkhateeb.github.io/teaching.html">Teaching resources</a><a href="https://waelkhateeb.github.io/pde-explorer.html" target="_blank" rel="noopener">Explore heat and PDE models ↗</a><a href="https://waelkhateeb.github.io/airflow/#thermostat" target="_blank" rel="noopener">Explore the thermostat model ↗</a></div><p>MA102 · Lecture 2 · All calculations and diagrams run in this page. No sign-in, external libraries, or data collection.</p><p>Use Tab to reach controls, arrow keys to move sliders, and Left or Right to switch between module tabs.</p></footer>
+  <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+</main>
+<script>
+'use strict';
+(function(){
+const $=id=>document.getElementById(id);
+const fmt=(v,d=2)=>Math.abs(v)<Math.pow(10,-d)/2?(0).toFixed(d):v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const plain=(v,d=2)=>fmt(v,d).replace('-', '−');
+const num=id=>Number($(id).value);
+const txt=(id,value)=>{$(id).textContent=value;};
+const setMath=(id,body,label='')=>{$(id).innerHTML='<math'+(label?' aria-label="'+label+'"':'')+'>'+body+'</math>';};
+const partial=(top,bottom)=>'<mfrac><mrow><mo>∂</mo><mi>'+top+'</mi></mrow><mrow><mo>∂</mo><mi>'+bottom+'</mi></mrow></mfrac>';
+const svgText=(x,y,value,extra='')=>'<text x="'+x+'" y="'+y+'" font-family="system-ui, sans-serif" '+(extra.includes('font-size=')?'':'font-size="14" ')+'fill="#12344d" '+extra+'>'+value+'</text>';
+const line=(x1,y1,x2,y2,color='#7896ad',width=1,extra='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+width+'" '+extra+'/>';
+const pathPoints=pts=>pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(2)+','+p[1].toFixed(2)).join(' ');
+let change='radius';
+let active='cylinder';
+let announceTimer;
+function announce(text){clearTimeout(announceTimer);announceTimer=setTimeout(()=>txt('announcement',text),220);}
+function chooseModule(name,focus=false,updateHash=true){
+ if(!['cylinder','gas','surface'].includes(name))name='cylinder';active=name;
+ document.querySelectorAll('[data-module]').forEach(b=>{const chosen=b.dataset.module===name;b.setAttribute('aria-selected',chosen);b.tabIndex=chosen?0:-1;$('panel-'+b.dataset.module).hidden=!chosen;});
+ if(updateHash&&location.hash!=='#'+name)history.replaceState(null,'','#'+name);
+ if(focus)$('tab-'+name).focus();
+ announce('Selected '+(name==='gas'?'ideal gas':name)+' module.');
+}
+document.querySelectorAll('[data-module]').forEach((b,i)=>{b.addEventListener('click',()=>chooseModule(b.dataset.module));b.addEventListener('keydown',e=>{const names=['cylinder','gas','surface'];let j=i;if(e.key==='ArrowRight')j=(i+1)%3;else if(e.key==='ArrowLeft')j=(i+2)%3;else if(e.key==='Home')j=0;else if(e.key==='End')j=2;else return;e.preventDefault();chooseModule(names[j],true);});});
+window.addEventListener('hashchange',()=>chooseModule(location.hash.slice(1),false,false));
+document.querySelectorAll('.reveal-button').forEach(b=>b.addEventListener('click',()=>{const target=$(b.getAttribute('aria-controls'));const reveal=target.hidden;target.hidden=!reveal;b.setAttribute('aria-expanded',reveal);b.textContent=reveal?'Hide explanation':'Reveal explanation';}));
+
+function cylinder(){
+ const r=num('radius'),h=num('height'),V=Math.PI*r*r*h,dr=2*Math.PI*r*h,dh=Math.PI*r*r;
+ txt('radius-out',fmt(r)+' m');txt('height-out',fmt(h)+' m');$('radius').setAttribute('aria-valuetext',fmt(r)+' metres');$('height').setAttribute('aria-valuetext',fmt(h)+' metres');
+ txt('volume-result','≈ '+fmt(V)+' m³');txt('radius-result','≈ '+fmt(dr)+' m²');txt('height-result','≈ '+fmt(dh)+' m²');
+ const cx=224,base=323,s=36,rx=s*r,ry=rx*.28,top=base-s*h;
+ let content='<defs><linearGradient id="tank-fill" x1="0" x2="1"><stop stop-color="#86bce1"/><stop offset=".48" stop-color="#d9edfa"/><stop offset="1" stop-color="#6aa9d3"/></linearGradient><marker id="cyl-arrow" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto-start-reverse"><path d="M0,0 L7,3.5 L0,7 Z" fill="#082c50"/></marker></defs>';
+ content+=svgText(24,31,'Cylindrical storage tank','font-weight="700"');
+ content+='<path d="M'+(cx-rx)+','+top+' L'+(cx-rx)+','+base+' A'+rx+','+ry+' 0 0 0 '+(cx+rx)+','+base+' L'+(cx+rx)+','+top+' Z" fill="url(#tank-fill)" stroke="#17659b" stroke-width="2"/>';
+ content+='<path d="M'+(cx-rx)+','+base+' A'+rx+','+ry+' 0 0 1 '+(cx+rx)+','+base+'" fill="none" stroke="#17659b" stroke-dasharray="5 4" stroke-width="1.3" opacity=".55"/>';
+ content+='<ellipse cx="'+cx+'" cy="'+top+'" rx="'+rx+'" ry="'+ry+'" fill="#e5f4fe" stroke="#17659b" stroke-width="2"/>';
+ content+=line(cx,top,cx+rx,top,'#082c50',2,'marker-end="url(#cyl-arrow)"');content+='<circle cx="'+cx+'" cy="'+top+'" r="3" fill="#082c50"/>';
+ content+=svgText(cx+rx*.45,top-ry-12,'r = '+fmt(r)+' m','text-anchor="middle" font-size="13" font-weight="700"');
+ content+=line(cx+rx+12,top,422,top,'#92aebe',1);content+=line(cx+rx+12,base,422,base,'#92aebe',1);content+=line(410,top+4,410,base-4,'#082c50',1.6,'marker-start="url(#cyl-arrow)" marker-end="url(#cyl-arrow)"');
+ content+=svgText(425,(top+base)/2-4,'h','font-style="italic" font-weight="700"');content+=svgText(425,(top+base)/2+17,fmt(h)+' m','font-size="12"');
+ content+=svgText(24,55,'V ≈ '+fmt(V)+' m³','font-size="15" font-weight="700"');
+ content+=svgText(24,373,'The other dimension stays fixed in each partial derivative.','font-size="12"');
+ $('cylinder-figure').innerHTML=content;$('cylinder-figure').setAttribute('aria-label','Cylinder of radius '+fmt(r)+' metres and height '+fmt(h)+' metres; volume approximately '+fmt(V)+' cubic metres.');
+ const isR=change==='radius',delta=.1,pred=(isR?dr:dh)*delta,exact=isR?Math.PI*((r+delta)**2-r*r)*h:Math.PI*r*r*delta;
+ setMath('small-formula','<mi>ΔV</mi><mo>≈</mo>'+partial('V',isR?'r':'h')+'<mi>Δ'+(isR?'r':'h')+'</mi>');
+ txt('small-fixed',isR?'Radius increases by 0.10 m; height stays at '+fmt(h)+' m.':'Height increases by 0.10 m; radius stays at '+fmt(r)+' m.');
+ txt('small-prediction','≈ '+fmt(pred)+' m³');txt('small-exact','≈ '+fmt(exact)+' m³');
+ txt('small-note',isR?'The prediction is slightly low because volume is curved as a function of radius. The omitted positive term is πh(Δr)².':'The prediction is exact here because volume is linear in height when radius is fixed. Displayed numbers are rounded.');
+}
+['radius','height'].forEach(id=>$(id).addEventListener('input',cylinder));
+['radius','height'].forEach(which=>$('change-'+which).addEventListener('click',()=>{change=which;['radius','height'].forEach(w=>$('change-'+w).setAttribute('aria-pressed',w===which));cylinder();}));
+
+function gas(){
+ const m=.02,R=287,T=num('temperature'),V=num('gas-volume'),p=m*R*T/V,pT=m*R/V,pV=-m*R*T/(V*V);
+ txt('temperature-out',fmt(T,0)+' K');txt('gas-volume-out',fmt(V,3)+' m³');$('temperature').setAttribute('aria-valuetext',fmt(T,0)+' kelvin');$('gas-volume').setAttribute('aria-valuetext',fmt(V,3)+' cubic metres');
+ txt('pressure-result','≈ '+fmt(p,0)+' Pa');txt('pressure-kpa','Equivalent to approximately '+fmt(p/1000)+' kPa.');
+ $('temperature-result').innerHTML='≈ '+fmt(pT)+' <math><mfrac><mtext>Pa</mtext><mtext>K</mtext></mfrac></math>';
+ $('gas-volume-result').innerHTML='≈ '+plain(pV,0)+' <math><mfrac><mtext>Pa</mtext><msup><mtext>m</mtext><mn>3</mn></msup></mfrac></math>';
+ const left=66,top=86,bottom=205,scale=270,area=.1,px=left+V/area*scale,gaswidth=px-left,hue=205-(T-250)/400*180;
+ let c=svgText(24,31,'Closed cylinder · fixed gas mass','font-weight="700"');
+ c+='<rect x="'+left+'" y="'+top+'" width="'+gaswidth+'" height="'+(bottom-top)+'" fill="hsl('+hue+',80%,87%)"/>';
+ c+=line(left,top,454,top,'#456278',5)+line(left,bottom,454,bottom,'#456278',5)+line(left,top,left,bottom,'#456278',7);
+ for(let row=0;row<4;row++)for(let col=0;col<6;col++){const dx=left+gaswidth*(col+1)/7,dy=top+(bottom-top)*(row+1)/5;c+='<circle cx="'+dx+'" cy="'+dy+'" r="3.4" fill="hsl('+hue+',70%,34%)"/>';}
+ c+='<rect x="'+(px-5)+'" y="'+(top-4)+'" width="10" height="'+(bottom-top+8)+'" rx="2" fill="#082c50"/>'+line(px+5,(top+bottom)/2,477,(top+bottom)/2,'#647f92',8);
+ c+=svgText(left+gaswidth*.5,top-14,'T = '+fmt(T,0)+' K','text-anchor="middle" font-weight="700"');
+ c+=svgText(Math.min(px+20,435),bottom+25,'piston','text-anchor="middle" font-size="12"');
+ c+=line(left,bottom+42,px,bottom+42,'#17659b',1.5)+line(left,bottom+36,left,bottom+48,'#17659b',1.5)+line(px,bottom+36,px,bottom+48,'#17659b',1.5);
+ c+=svgText(left+gaswidth*.5,bottom+66,'V = '+fmt(V,3)+' m³','text-anchor="middle" font-weight="700"');
+ const bx=66,by=306,bw=390,barWidth=bw*p/200000;
+ c+=svgText(bx,292,'Absolute pressure','font-size="12" font-weight="700"');
+ c+='<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="15" rx="4" fill="#d4e4f0"/><rect x="'+bx+'" y="'+by+'" width="'+barWidth+'" height="15" rx="4" fill="#17659b"/>';
+ for(let k=0;k<=4;k++){const x=bx+bw*k/4;c+=line(x,by+17,x,by+23,'#6a879d',1)+svgText(x,by+39,String(k*50),'text-anchor="middle" font-size="11"');}
+ c+=svgText(456,by+58,'kPa','text-anchor="end" font-size="11"');
+ $('gas-figure').innerHTML=c;$('gas-figure').setAttribute('aria-label','Ideal gas cylinder at '+T+' kelvin and '+fmt(V,3)+' cubic metres. Absolute pressure is approximately '+fmt(p,0)+' pascals.');
+}
+['temperature','gas-volume'].forEach(id=>$(id).addEventListener('input',gas));
+
+const models={
+ bowl:{cx:0,cy:0,sign:1,name:'Bowl',equation:'<mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup>',fx:'<mn>2</mn><mi>x</mi>',fy:'<mn>2</mn><mi>y</mi>'},
+ saddle:{cx:0,cy:0,sign:-1,name:'Saddle',equation:'<mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mi>y</mi><mn>2</mn></msup>',fx:'<mn>2</mn><mi>x</mi>',fy:'<mo>−</mo><mn>2</mn><mi>y</mi>'},
+ shifted:{cx:1,cy:2,sign:1,name:'Shifted bowl',equation:'<mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mi>y</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mn>2</mn></msup>',fx:'<mn>2</mn><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo>',fy:'<mn>2</mn><mo>(</mo><mi>y</mi><mo>−</mo><mn>2</mn><mo>)</mo>'}
+};
+let modelKey='bowl';
+const model=()=>models[modelKey];
+const f=(x,y,m=model())=>(x-m.cx)**2+m.sign*(y-m.cy)**2;
+function projection(x,y,z,m){const u=x-m.cx,v=y-m.cy;return[300+52*(u-v),240+20*(u+v)-18*z];}
+function surfaceWire(m,x,y){
+ const proj=(a,b,c)=>projection(a,b,c,m),z=f(x,y,m),dx=2*(x-m.cx),dy=2*m.sign*(y-m.cy);
+ let c='<defs><clipPath id="surface-clip"><rect x="12" y="4" width="576" height="367"/></clipPath></defs>';
+ c+=svgText(22,26,m.name+' · z = f(x, y)','font-weight="700"');c+='<g clip-path="url(#surface-clip)">';
+ // A reference plane at z = 0 provides coordinate directions; all surface samples use exact f.
+ for(let i=0;i<=8;i++){const t=-2+i*.5;let a=proj(m.cx+t,m.cy-2,0),b=proj(m.cx+t,m.cy+2,0);c+=line(...a,...b,'#cedee9',.8);a=proj(m.cx-2,m.cy+t,0);b=proj(m.cx+2,m.cy+t,0);c+=line(...a,...b,'#cedee9',.8);}
+ for(let i=0;i<=16;i++){const t=-2+i*.25,px=[],py=[];for(let j=0;j<=64;j++){const q=-2+j/16;px.push(proj(m.cx+q,m.cy+t,f(m.cx+q,m.cy+t,m)));py.push(proj(m.cx+t,m.cy+q,f(m.cx+t,m.cy+q,m)));}c+='<path d="'+pathPoints(px)+'" fill="none" stroke="#6fabc7" stroke-width=".9" opacity=".62"/><path d="'+pathPoints(py)+'" fill="none" stroke="#6fabc7" stroke-width=".9" opacity=".62"/>';}
+ const xs=[],ys=[];for(let i=0;i<=100;i++){const q=-2+i*.04;xs.push(proj(m.cx+q,y,f(m.cx+q,y,m)));ys.push(proj(x,m.cy+q,f(x,m.cy+q,m)));}
+ c+='<path d="'+pathPoints(xs)+'" fill="none" stroke="#17659b" stroke-width="3.5"/><path d="'+pathPoints(ys)+'" fill="none" stroke="#a65200" stroke-width="3.5"/>';
+ const length=.6;const txA=proj(x-length,y,z-dx*length),txB=proj(x+length,y,z+dx*length),tyA=proj(x,y-length,z-dy*length),tyB=proj(x,y+length,z+dy*length);
+ c+=line(...txA,...txB,'#2f3543',2.4,'stroke-dasharray="6 4"')+line(...tyA,...tyB,'#2f3543',2.4,'stroke-dasharray="6 4"');
+ const cp=proj(m.cx,m.cy,0),point=proj(x,y,z);c+='<circle cx="'+cp[0]+'" cy="'+cp[1]+'" r="4" fill="#fff" stroke="#082c50" stroke-width="2"/>';
+ c+='<circle cx="'+point[0]+'" cy="'+point[1]+'" r="6" fill="#ffdf40" stroke="#082c50" stroke-width="2"/>';
+ c+='</g>';
+ c+=svgText(300,372,'Stationary point: ('+m.cx+', '+m.cy+', 0)','text-anchor="middle" font-size="12"');
+ let a=proj(m.cx+2,m.cy-2,0),b=proj(m.cx-2,m.cy+2,0);
+ c+=svgText(Math.min(a[0]+11,570),a[1]+5,'x →','font-size="13" font-weight="700"');c+=svgText(Math.max(b[0]-14,26),b[1]+5,'← y','text-anchor="end" font-size="13" font-weight="700"');
+ c+=svgText(22,49,'Selected: ('+plain(x)+', '+plain(y)+', '+plain(z)+')','font-size="12"');
+ $('surface-figure').innerHTML=c;
+ $('surface-figure').setAttribute('aria-label',m.name+' surface. Selected point x '+fmt(x)+', y '+fmt(y)+', height '+fmt(z)+'. X slope '+fmt(dx)+', y slope '+fmt(dy)+'. Stationary point at '+m.cx+', '+m.cy+'.');
+}
+function crossSection(axis,m,x,y){
+ const X=52,Y=24,W=358,H=182,center=axis==='x'?m.cx:m.cy,lo=center-2,hi=center+2,zlo=-4,zhi=8;
+ const xp=u=>X+(u-lo)/(hi-lo)*W,yp=z=>Y+H-(z-zlo)/(zhi-zlo)*H;
+ const value=u=>axis==='x'?f(u,y,m):f(x,u,m),chosen=axis==='x'?x:y,slope=axis==='x'?2*(x-m.cx):2*m.sign*(y-m.cy),z=f(x,y,m),color=axis==='x'?'#17659b':'#a65200',clip='cross-clip-'+axis;
+ let c='<defs><clipPath id="'+clip+'"><rect x="'+X+'" y="'+Y+'" width="'+W+'" height="'+H+'"/></clipPath></defs>';
+ for(let tick=-4;tick<=8;tick+=2){const yy=yp(tick);c+=line(X,yy,X+W,yy,tick===0?'#92acbf':'#dce7ef',tick===0?1.4:1)+svgText(X-9,yy+4,String(tick).replace('-','−'),'text-anchor="end" font-size="11"');}
+ for(let k=0;k<=4;k++){const t=lo+k,xx=xp(t);c+=line(xx,Y,xx,Y+H,'#dce7ef',1)+svgText(xx,Y+H+19,String(t).replace('-','−'),'text-anchor="middle" font-size="11"');}
+ const pts=[];for(let i=0;i<=100;i++){const u=lo+(hi-lo)*i/100;pts.push([xp(u),yp(value(u))]);}
+ c+='<g clip-path="url(#'+clip+')"><path d="'+pathPoints(pts)+'" fill="none" stroke="'+color+'" stroke-width="3"/>';
+ c+=line(xp(lo),yp(z+slope*(lo-chosen)),xp(hi),yp(z+slope*(hi-chosen)),'#2f3543',1.8,'stroke-dasharray="6 4"');
+ c+='<circle cx="'+xp(chosen)+'" cy="'+yp(z)+'" r="5" fill="#ffdf40" stroke="#082c50" stroke-width="1.7"/></g>';
+ c+=svgText(20,18,'f','font-style="italic" font-size="13"')+svgText(419,236,axis,'font-style="italic" font-size="13"');
+ $('cross-'+axis).innerHTML=c;
+ $('cross-'+axis).setAttribute('aria-label',(axis==='x'?'X':'Y')+' cross section, with '+(axis==='x'?'y = '+fmt(y):'x = '+fmt(x))+' fixed. Tangent slope '+fmt(slope)+' at '+axis+' = '+fmt(chosen)+'.');
+}
+function signedSense(slope,other){return Math.abs(slope)<1e-9?'Zero local slope, with '+other+' fixed.':(slope>0?'Positive: rises':'Negative: falls')+' as this input increases, with '+other+' fixed.';}
+function surface(){
+ const m=model(),x=num('surface-x'),y=num('surface-y'),z=f(x,y,m),dx=2*(x-m.cx),dy=2*m.sign*(y-m.cy),stationary=Math.abs(dx)<1e-9&&Math.abs(dy)<1e-9;
+ txt('surface-x-out',plain(x));txt('surface-y-out',plain(y));$('surface-x').setAttribute('aria-valuetext',fmt(x));$('surface-y').setAttribute('aria-valuetext',fmt(y));
+ setMath('surface-formula',m.equation);setMath('surface-fx-formula',partial('f','x')+'<mo>=</mo>'+m.fx);setMath('surface-fy-formula',partial('f','y')+'<mo>=</mo>'+m.fy);
+ txt('surface-value','≈ '+plain(z));txt('surface-fx',plain(dx));txt('surface-fy',plain(dy));txt('surface-fx-sign',signedSense(dx,'y'));txt('surface-fy-sign',signedSense(dy,'x'));
+ txt('surface-status',stationary?'Both slopes are zero here. Now inspect the shape.':'At this point, at least one slope is nonzero.');
+ const at=(variable,value)=>'<mi>'+variable+'</mi><mo>=</mo><mn>'+value.toFixed(2)+'</mn>';
+ setMath('cross-x-formula',at('y',y)+'<mo>,</mo><mspace width=".4em"/>'+partial('f','x')+'<mo>=</mo><mn>'+dx.toFixed(2)+'</mn>');
+ setMath('cross-y-formula',at('x',x)+'<mo>,</mo><mspace width=".4em"/>'+partial('f','y')+'<mo>=</mo><mn>'+dy.toFixed(2)+'</mn>');
+ txt('cross-x-caption','The vertical scale is the same in both cuts. The blue curve changes x only; its dashed tangent has slope '+plain(dx)+'.');
+ txt('cross-y-caption','The orange curve changes y only; its dashed tangent has slope '+plain(dy)+'.');
+ const point='('+m.cx+', '+m.cy+')';txt('critical-title',(m.sign>0?'Minimum':'Saddle point')+' at '+point);
+ txt('critical-explanation',m.sign>0?'Every value is a sum of squares, so f is at least zero. The value zero occurs only at '+point+'. Both coordinate cross sections curve upward.':'Along y = 0 the function increases away from the origin. Along x = 0 it decreases. Values near the origin lie both above and below zero.');
+ setMath('critical-derivatives',partial('f','x')+'<mo>=</mo><mn>0</mn><mo>,</mo><mspace width=".5em"/>'+partial('f','y')+'<mo>=</mo><mn>0</mn><mspace width=".5em"/><mtext>at '+point+'</mtext>');
+ $('critical-test').innerHTML=m.sign>0?'<strong>f<sub>xx</sub> = 2, f<sub>yy</sub> = 2, f<sub>xy</sub> = 0.</strong><br>Δ = −4 &lt; 0 and f<sub>xx</sub> &gt; 0: a minimum.':'<strong>f<sub>xx</sub> = 2, f<sub>yy</sub> = −2, f<sub>xy</sub> = 0.</strong><br>Δ = 4 &gt; 0: a saddle point.';
+ surfaceWire(m,x,y);crossSection('x',m,x,y);crossSection('y',m,x,y);
+}
+$('surface-model').addEventListener('change',()=>{modelKey=$('surface-model').value;const m=model();['x','y'].forEach(axis=>{const c=axis==='x'?m.cx:m.cy,slider=$('surface-'+axis);slider.min=c-2;slider.max=c+2;slider.value=c+(axis==='x'?1:.5);txt(axis+'-min',String(c-2).replace('-','−'));txt(axis+'-max',String(c+2).replace('-','−'));});surface();announce(m.name+' selected. Slider ranges updated to show the stationary point.');});
+['surface-x','surface-y'].forEach(id=>$(id).addEventListener('input',surface));
+$('go-stationary').addEventListener('click',()=>{const m=model();$('surface-x').value=m.cx;$('surface-y').value=m.cy;surface();announce('At the stationary point '+m.cx+', '+m.cy+'. Both first partial derivatives are zero.');});
+cylinder();gas();surface();chooseModule(location.hash.slice(1)||'cylinder',false,false);
+// A small read-only interface supports local validation of the displayed mathematics.
+window.PartialDifferentiationLab=Object.freeze({cylinder:(r,h)=>({volume:Math.PI*r*r*h,radiusSensitivity:2*Math.PI*r*h,heightSensitivity:Math.PI*r*r}),gas:(T,V)=>({pressure:.02*287*T/V,temperatureSensitivity:.02*287/V,volumeSensitivity:-.02*287*T/(V*V)}),surface:(key,x,y)=>{const m=models[key];if(!m)throw new Error('Unknown surface');return{value:f(x,y,m),fx:2*(x-m.cx),fy:2*m.sign*(y-m.cy),fxx:2,fyy:2*m.sign,fxy:0,delta:-4*m.sign,critical:[m.cx,m.cy],kind:m.sign>0?'minimum':'saddle'};}});
+})();
+</script>
+</body>
+</html>
