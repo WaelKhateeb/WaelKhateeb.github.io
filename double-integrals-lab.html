@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#082c50">
+<title>Double Integrals Lab · EA201MTE</title>
+<style>
+/* MATCHED_LECTURE2_STYLE */
+:root{--navy:#082c50;--blue:#17659b;--blue2:#0b4b79;--light:#d9ebf8;--pale:#edf5fb;--yellow:#ffdf40;--orange:#a65200;--ink:#12344d;--muted:#456278;--line:#b8cfdf;--white:#fff;--green:#216c50;--shadow:0 8px 24px #082c5010}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f8fc;color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button,a,select,input{touch-action:manipulation}button{cursor:pointer}a{color:var(--blue2);text-underline-offset:3px}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c47d00;outline-offset:4px}.skip{position:absolute;left:12px;top:-80px;background:var(--yellow);padding:12px;z-index:20}.skip:focus{top:10px}.top{background:var(--navy);color:#fff;padding:20px max(24px,calc((100vw - 1180px)/2)) 30px}.topline{display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:800;letter-spacing:.03em;font-size:14px}.top a{color:#d2eafb;font-size:14px}.eyebrow{color:var(--yellow);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin:24px 0 6px}h1{font-size:clamp(29px,4vw,42px);line-height:1.13;letter-spacing:-.03em;margin:0 0 12px}.intro{max-width:800px;margin:0;color:#dcecf7;font-size:17px}.shell{max-width:1180px;margin:auto;padding:24px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 24px}.tab{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px;display:flex;gap:12px;align-items:center;color:var(--navy);text-align:left;font-weight:750;box-shadow:var(--shadow)}.tab small{display:block;font-size:12px;color:var(--muted);font-weight:500}.tab .num{background:var(--pale);border-radius:8px;padding:5px 8px;font-size:13px}.tab[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}.tab[aria-selected=true] small{color:#e4f2fc}.tab[aria-selected=true] .num{background:var(--yellow);color:var(--navy)}[hidden]{display:none!important}.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:18px}.section-head h2{font-size:27px;line-height:1.2;margin:0 0 7px;letter-spacing:-.02em}.section-head p{margin:0;color:var(--muted);max-width:760px}.badge{background:var(--light);color:var(--blue2);font-size:12px;padding:6px 10px;border-radius:6px;white-space:nowrap;font-weight:750}.grid{display:grid;grid-template-columns:minmax(290px,.77fr) minmax(0,1.23fr);gap:20px;align-items:start}.card{background:#fff;border:1px solid #d4e1ec;border-radius:16px;padding:22px;box-shadow:var(--shadow)}.card h3{font-size:18px;line-height:1.25;margin:0 0 15px}.card p{margin:10px 0 0}.sub{color:var(--muted);font-size:14px}.formula{font-size:25px;color:var(--navy);margin:8px 0 18px;overflow-x:auto;padding:4px 2px 8px}math{font-family:"Cambria Math","STIX Two Math",serif}math[display=block]{margin:8px 0}.control{margin:23px 0}.control label,.select-label{font-weight:700;display:block;margin-bottom:7px}.labelrow{display:flex;justify-content:space-between;gap:12px;align-items:center}.labelrow label{margin:0}.readout{background:var(--pale);border:1px solid var(--line);border-radius:6px;padding:3px 8px;min-width:82px;text-align:center;font-variant-numeric:tabular-nums;font-size:14px;font-weight:700}.control input[type=range]{width:100%;accent-color:var(--blue);margin:13px 0 4px;min-height:24px}.range-labels{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;color:var(--navy);background:#fff}.explain{background:var(--light);border-left:4px solid var(--blue);padding:15px;border-radius:0 10px 10px 0;font-size:14px}.explain strong{color:var(--navy)}.explain p{margin:0}.explain p+p{margin-top:8px}.figure{margin:0}.figure svg{width:100%;height:auto;display:block;background:var(--pale);border-radius:10px}.figure figcaption{font-size:13px;color:var(--muted);margin-top:9px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.metric{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}.metric h3{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}.metric .answer{font-size:23px;font-weight:800;color:var(--blue2);line-height:1.25;font-variant-numeric:tabular-nums;margin:8px 0}.metric .detail{font-size:13px;color:var(--muted)}.wide{margin-top:20px}.compact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.button{border:1px solid var(--line);border-radius:8px;padding:9px 13px;color:var(--navy);background:#fff;font-weight:700;font-size:14px}.button.primary,.button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}.challenge{background:var(--yellow);border-radius:14px;padding:20px;color:var(--navy)}.challenge h3{font-size:17px;margin:0 0 8px}.challenge p{font-size:14px;margin:8px 0}.challenge button{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:9px 13px;font-size:13px;font-weight:700;margin-top:10px}.reveal{border-top:1px solid #ad8c22;padding-top:12px;margin-top:15px!important}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0}.legend span{display:flex;align-items:center;gap:6px}.swatch{width:22px;height:3px;background:var(--blue);display:inline-block}.swatch.orange{background:var(--orange)}.footer{border-top:1px solid var(--line);padding:25px 0 8px;margin-top:32px;color:var(--muted);font-size:13px}.links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-bottom:10px}.footer p{margin:8px 0}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.live-status{font-size:14px;margin:12px 0 0;color:var(--blue2);font-weight:650}.check{display:flex;gap:9px;align-items:center;font-size:14px;margin:15px 0}.check input{width:18px;height:18px;accent-color:var(--blue)}.steps{display:grid;grid-template-columns:1fr 1fr;gap:18px}.steps .formula{font-size:22px}.steps h3{font-size:16px;margin:0 0 8px}.step{background:var(--pale);border-radius:10px;padding:18px}.step p{font-size:14px}.smallmath{font-size:20px}.area-result{padding:10px 14px;background:var(--light);border-radius:8px;font-size:16px}.mini-list{margin:10px 0 0;padding-left:20px;font-size:14px}.note{font-size:12px;color:var(--muted)}.source-note{font-size:12px;color:var(--muted);margin-top:20px}.metric .pair{font-size:20px}.formula-row{padding:14px 0;border-bottom:1px solid #d4e1ec}.formula-row:last-child{border-bottom:0}.formula-row p{margin:0}.formula-row .formula{margin:8px 0 0}.units{white-space:nowrap}.compact-grid .card{min-width:0}
+@media(min-width:1000px){.figure svg{max-height:510px}.mass-controls .control{margin:19px 0}}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.section-head{display:block}.badge{display:inline-block;margin-top:10px}.top{padding:20px 24px 28px}.compact-grid{grid-template-columns:1fr}.figure svg{max-height:490px}.card{padding:19px}}
+@media(max-width:620px){.shell{padding:18px 14px}.top{padding:18px 18px 24px}.topline{align-items:flex-start}.brand{font-size:12px}.top a{font-size:12px}.tabs{gap:6px}.tab{padding:11px 9px;display:block;font-size:12px;border-radius:9px;line-height:1.3}.tab .num{display:none}.tab small{font-size:10px;margin-top:4px}.metrics{grid-template-columns:1fr}.metric{padding:14px}.metric h3{margin-bottom:4px}.metric .answer{font-size:22px}.section-head h2{font-size:24px}.card h3{font-size:17px}.legend{gap:9px;font-size:11px}.links{display:grid;gap:8px}.intro{font-size:15px}.control{margin:19px 0}.steps{grid-template-columns:1fr}.formula{font-size:22px}.step .formula{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.top{background:white;color:#082c50}.top a,.intro,.eyebrow{color:#082c50}.tabs,.controls,.challenge button{display:none}.grid,.compact-grid,.steps{display:block}.card{break-inside:avoid}.formula{overflow:visible}.shell{max-width:none}.figure svg{max-height:400px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#lab">Skip to the interactive lab</a>
+<header class="top">
+  <div class="topline"><div class="brand">EAU · ENGINEERING MATHEMATICS 2 · EA201MTE</div><a href="https://waelkhateeb.github.io/teaching.html">Back to teaching resources</a></div>
+  <p class="eyebrow">Lecture 3 · Explore, predict, explain</p>
+  <h1>Small pieces.<br>One meaningful total.</h1>
+  <p class="intro">Add heights to find volume, read bounds from a region, and weight a thin panel by its density. A double integral adds a quantity over an area, one small piece at a time.</p>
+</header>
+<main id="lab" class="shell">
+  <div class="tabs" role="tablist" aria-label="Choose a double integrals module">
+    <button class="tab" id="tab-volume" role="tab" aria-selected="true" aria-controls="panel-volume" tabindex="0" data-module="volume"><span class="num">01</span><span>Volume<small>From prisms to an integral</small></span></button>
+    <button class="tab" id="tab-regions" role="tab" aria-selected="false" aria-controls="panel-regions" tabindex="-1" data-module="regions"><span class="num">02</span><span>Regions &amp; order<small>Read the same area two ways</small></span></button>
+    <button class="tab" id="tab-mass" role="tab" aria-selected="false" aria-controls="panel-mass" tabindex="-1" data-module="mass"><span class="num">03</span><span>Mass &amp; balance<small>Density, moments and inertia</small></span></button>
+  </div>
+
+  <section id="panel-volume" role="tabpanel" aria-labelledby="tab-volume">
+    <div class="section-head"><div><h2>Build a curved volume from small prisms</h2><p>The top surface is curved, but each small base rectangle gives a simple volume: sample height multiplied by base area.</p></div><span class="badge">Chapter 2 · Volume example</span></div>
+    <div class="grid">
+      <div class="card controls">
+        <h3>Refine the approximation</h3>
+        <div class="formula"><math aria-label="z equals k times 4 minus y squared"><mi>z</mi><mo>=</mo><mi>k</mi><mo>(</mo><mn>4</mn><mo>−</mo><msup><mi>y</mi><mn>2</mn></msup><mo>)</mo></math></div>
+        <p class="sub">0 ≤ x ≤ 3 and 0 ≤ y ≤ 2. Coordinates are expressed in metres; the formula gives height in metres. The height scale <i>k</i> is dimensionless.</p>
+        <div class="control"><div class="labelrow"><label for="mesh">Divisions along each side</label><output class="readout" id="mesh-out" for="mesh">6</output></div><input id="mesh" type="range" min="2" max="20" step="2" value="6"><div class="range-labels"><span>2: coarse</span><span>20: fine</span></div></div>
+        <div class="control"><label for="sample">Where is the height sampled?</label><select id="sample"><option value="mid">Midpoint of each cell</option><option value="left">Lower-coordinate corner</option><option value="right">Upper-coordinate corner</option></select></div>
+        <div class="control"><div class="labelrow"><label for="height-scale">Height scale, <i>k</i></label><output class="readout" id="height-scale-out" for="height-scale">1.0</output></div><input id="height-scale" type="range" min="0.5" max="2" step="0.1" value="1"><div class="range-labels"><span>0.5</span><span>2.0</span></div></div>
+        <label class="check"><input id="surface-visible" type="checkbox" checked> Show the exact surface as a wireframe</label>
+        <button class="button" id="volume-reset">Reset this module</button>
+        <div class="explain wide"><p><strong>What is being added?</strong> Each prism contributes height × Δx × Δy. The surface is nonnegative throughout this region, so the integral is a volume.</p></div>
+      </div>
+      <div>
+        <figure class="figure card"><div id="volume-figure"></div><div class="legend"><span><i class="swatch"></i> Exact surface wireframe</span><span>Blue prisms: sampled heights</span></div><figcaption id="volume-caption">The prism tops approximate the curved surface. All axes use metres.</figcaption></figure>
+        <div class="metrics" aria-live="polite" aria-atomic="true">
+          <div class="metric"><h3>Prism sum</h3><div id="volume-sum" class="answer">—</div><div id="cell-detail" class="detail">—</div></div>
+          <div class="metric"><h3>Exact volume</h3><div id="volume-exact" class="answer">—</div><div class="detail">The limit of finer sums</div></div>
+          <div class="metric"><h3>Signed error</h3><div id="volume-error" class="answer">—</div><div id="volume-relative" class="detail">—</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="compact-grid wide">
+      <div class="card"><h3>First integrate along one direction</h3><div class="formula" id="volume-integral"></div><p class="sub">The inner integral adds the heights along <i>y</i>, with <i>x</i> fixed. The outer integral adds those cross-sectional areas along the 3 m length.</p><p id="volume-inner" class="live-status"></p><div class="formula smallmath"><math aria-label="Volume is the limit of the sum of sample heights times delta x times delta y"><mi>V</mi><mo>=</mo><munder><mo>lim</mo><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><munder><mo>∑</mo><mtext>cells</mtext></munder><mi>f</mi><mo>(</mo><msup><mi>x</mi><mo>*</mo></msup><mo>,</mo><msup><mi>y</mi><mo>*</mo></msup><mo>)</mo><mi>Δx</mi><mi>Δy</mi></math></div></div>
+      <div class="challenge"><h3>Predict before moving the slider</h3><p>With midpoint sampling, will the estimate be exact at 2 divisions? What should happen if you double the height scale?</p><button data-reveal="volume-answer" aria-expanded="false">Reveal the reasoning</button><div id="volume-answer" class="reveal" hidden><p>The midpoint rule is still an approximation. This surface curves downward in <i>y</i>, so its midpoint sum is slightly too large. Finer divisions reduce the error.</p><p>Doubling <i>k</i> doubles every height, every prism volume, and the exact volume. The relative error for a fixed grid stays the same.</p></div></div>
+    </div>
+    <p class="source-note">At k = 1, this is the supplied Chapter 2 volume example z = 4 − y², with exact volume 16. The sliders extend the example for discussion.</p>
+  </section>
+
+  <section id="panel-regions" role="tabpanel" aria-labelledby="tab-regions" hidden>
+    <div class="section-head"><div><h2>Same region. A different direction of travel.</h2><p>The inner integral crosses one slice. The outer integral moves that slice across the region. Reversing the order changes the bounds, while preserving the region.</p></div><span class="badge">Types I and II · Change of order</span></div>
+    <div class="grid">
+      <div class="card controls">
+        <h3>Choose a region and a slicing direction</h3>
+        <div class="control"><label for="region">Source region</label><select id="region"><option value="parabola">Above y = x², below y = 4, right of x = 0</option><option value="triangle">Above y = x, below y = 1, right of x = 0</option></select></div>
+        <div class="buttons" role="group" aria-label="Choose the inner integration variable"><button class="button" id="vertical" aria-pressed="true">Vertical: dy first</button><button class="button" id="horizontal" aria-pressed="false">Horizontal: dx first</button></div>
+        <div class="control"><div class="labelrow"><label for="slice" id="slice-label">Position of the vertical slice</label><output class="readout" id="slice-out" for="slice">x = 1.00</output></div><input id="slice" type="range" min="0" max="100" step="1" value="50"><div class="range-labels"><span>Start of outer range</span><span>End of outer range</span></div></div>
+        <div class="control"><label for="integrand-mode">What are we adding?</label><select id="integrand-mode"><option value="area">Area: integrand 1</option><option value="challenge">The source change-of-order integrand</option></select></div>
+        <div class="explain"><p id="slice-explanation"></p><p><strong>Read the differentials:</strong> dy dx means integrate with respect to <i>y</i> first. The <i>x</i> integral is outside.</p></div>
+        <button class="button wide" id="regions-reset">Reset this module</button>
+      </div>
+      <div>
+        <figure class="figure card"><div id="region-figure"></div><figcaption>Blue shading is the whole region. The orange segment shows one inner slice; it has no area by itself.</figcaption></figure>
+        <div class="area-result wide" id="region-result" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="card wide"><h3 id="region-formula-title">The two orders describe the same region</h3><div class="steps"><div class="step"><h3>Vertical slices · Type I</h3><div class="formula" id="vertical-integral"></div><p id="vertical-bounds"></p></div><div class="step"><h3>Horizontal slices · Type II</h3><div class="formula" id="horizontal-integral"></div><p id="horizontal-bounds"></p></div></div><div class="explain wide" id="order-explanation"></div></div>
+    <div class="challenge wide"><h3>Pause at one slice</h3><p>Why can you not reverse an integral by swapping only dx and dy, leaving every bound in its old position?</p><button data-reveal="region-answer" aria-expanded="false">Reveal the reasoning</button><div id="region-answer" class="reveal" hidden><p>Each pair of bounds belongs to its integration variable. The inner bounds describe the endpoints of the chosen slice; the outer bounds describe where those slices start and stop. Draw the same region, turn the slice, and read the bounds again.</p><p>For a rectangle with constant bounds, reversal is simple. With a curved boundary, the new bounds usually look different.</p></div></div>
+    <p class="source-note">Regions and optional integrands follow Chapter 2, Examples 6 and 7. Coordinates here are mathematical coordinates; areas are reported in square coordinate units.</p>
+  </section>
+
+  <section id="panel-mass" role="tabpanel" aria-labelledby="tab-mass" hidden>
+    <div class="section-head"><div><h2>A thin panel: where should it balance?</h2><p>Equal areas can carry different masses. Weight each small area by its density, then use its distance from an axis to find moments and rotational inertia.</p></div><span class="badge">Illustrative engineering model · SI units</span></div>
+    <div class="grid">
+      <div class="card controls mass-controls">
+        <h3>Change the panel and its density</h3>
+        <div class="formula"><math aria-label="rho of x y equals rho zero times one plus g x over L"><mi>ρ</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><msub><mi>ρ</mi><mn>0</mn></msub><mo>(</mo><mn>1</mn><mo>+</mo><mi>g</mi><mfrac><mi>x</mi><mi>L</mi></mfrac><mo>)</mo></math></div>
+        <p class="sub">0 ≤ x ≤ L, 0 ≤ y ≤ H. Density ρ is mass per unit area. The gradient factor <i>g</i> is dimensionless and nonnegative.</p>
+        <div class="control"><div class="labelrow"><label for="panel-length">Width, <i>L</i></label><output id="panel-length-out" class="readout" for="panel-length">3.0 m</output></div><input id="panel-length" type="range" min="0.5" max="4" step="0.1" value="3"><div class="range-labels"><span>0.5 m</span><span>4.0 m</span></div></div>
+        <div class="control"><div class="labelrow"><label for="panel-height">Height, <i>H</i></label><output id="panel-height-out" class="readout" for="panel-height">2.0 m</output></div><input id="panel-height" type="range" min="0.5" max="3" step="0.1" value="2"><div class="range-labels"><span>0.5 m</span><span>3.0 m</span></div></div>
+        <div class="control"><div class="labelrow"><label for="base-density">Base density, ρ₀</label><output id="base-density-out" class="readout" for="base-density">2.0 kg m⁻²</output></div><input id="base-density" type="range" min="0.5" max="4" step="0.1" value="2"><div class="range-labels"><span>0.5 kg m⁻²</span><span>4.0 kg m⁻²</span></div></div>
+        <div class="control"><div class="labelrow"><label for="density-gradient">Density gradient, <i>g</i></label><output id="density-gradient-out" class="readout" for="density-gradient">2.0</output></div><input id="density-gradient" type="range" min="0" max="4" step="0.1" value="2"><div class="range-labels"><span>0: uniform</span><span>4: denser at the right</span></div></div>
+        <button class="button" id="uniform-density">Make density uniform</button> <button class="button" id="mass-reset">Reset</button>
+      </div>
+      <div>
+        <figure class="figure card"><label class="select-label" for="weight-view">Colour the quantity being integrated</label><select id="weight-view"><option value="density">Density ρ: mass contribution per area</option><option value="moment">xρ: first moment about the y-axis</option><option value="inertia">x²ρ: mass moment of inertia about the y-axis</option></select><div id="mass-figure"></div><figcaption id="mass-caption"></figcaption></figure>
+        <div class="metrics" aria-live="polite" aria-atomic="true">
+          <div class="metric"><h3>Total mass</h3><div id="mass-total" class="answer">—</div><div id="mass-area" class="detail">—</div></div>
+          <div class="metric"><h3>Centre of mass</h3><div id="mass-centre" class="answer pair">—</div><div class="detail">Coordinates measured from the lower-left corner</div></div>
+          <div class="metric"><h3>Inertia about the y-axis</h3><div id="mass-inertia" class="answer">—</div><div class="detail">Mass moment; the axis is the panel’s left edge</div></div>
+        </div>
+        <div class="explain wide"><p id="mass-reading"></p></div>
+      </div>
+    </div>
+    <div class="compact-grid wide">
+      <div class="card"><h3>Choose the weight for the question</h3><div class="formula-row"><p class="sub">Mass: add density × small area.</p><div class="formula smallmath"><math aria-label="m equals the double integral of rho d A"><mi>m</mi><mo>=</mo><msub><mo>∬</mo><mi>R</mi></msub><mi>ρ</mi><mspace width=".2em"/><mi mathvariant="normal">d</mi><mi>A</mi></math></div></div><div class="formula-row"><p class="sub">First moments give the balance point. Distance from the y-axis is x.</p><div class="formula smallmath"><math aria-label="M y equals integral of x rho d A, x bar equals M y over m"><msub><mi>M</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∬</mo><mi>R</mi></msub><mi>x</mi><mi>ρ</mi><mi mathvariant="normal">d</mi><mi>A</mi><mo>,</mo><mspace width=".7em"/><mover><mi>x</mi><mo>¯</mo></mover><mo>=</mo><mfrac><msub><mi>M</mi><mi>y</mi></msub><mi>m</mi></mfrac></math></div><p id="first-moment-values" class="live-status"></p></div><div class="formula-row"><p class="sub">Mass moment of inertia gives extra weight to mass farther from the axis.</p><div class="formula smallmath"><math aria-label="I y equals integral of x squared rho d A"><msub><mi>I</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∬</mo><mi>R</mi></msub><msup><mi>x</mi><mn>2</mn></msup><mi>ρ</mi><mi mathvariant="normal">d</mi><mi>A</mi></math></div><p id="other-moments" class="sub"></p></div></div>
+      <div><div class="challenge"><h3>Predict the balance point</h3><p>If density doubles everywhere, does the centre of mass move? What happens to the mass moment of inertia?</p><button data-reveal="mass-answer" aria-expanded="false">Reveal the reasoning</button><div id="mass-answer" class="reveal" hidden><p>Every small mass doubles. Total mass, first moments, and mass moments of inertia all double.</p><p>The centre of mass stays in the same place: both the numerator and denominator of each coordinate double. Changing the density gradient, rather than scaling every density equally, shifts the centre towards the denser side.</p></div></div><div class="card wide"><h3>Area moment and mass moment have different units</h3><p class="sub">For this panel, the second moment of <strong>area</strong> about the left edge uses x² alone. It depends on shape, and its units are m⁴.</p><div class="formula smallmath"><math aria-label="Area I y equals integral of x squared d A equals H L cubed over 3"><msubsup><mi>I</mi><mi>y</mi><mtext>area</mtext></msubsup><mo>=</mo><msub><mo>∬</mo><mi>R</mi></msub><msup><mi>x</mi><mn>2</mn></msup><mi mathvariant="normal">d</mi><mi>A</mi><mo>=</mo><mfrac><mrow><mi>H</mi><msup><mi>L</mi><mn>3</mn></msup></mrow><mn>3</mn></mfrac></math></div><p id="area-inertia" class="live-status"></p><p class="sub">The <strong>mass</strong> moment includes ρ. Its units are kg m², and it depends on where the mass is placed.</p></div></div>
+    </div>
+    <p class="source-note">This rectangular panel is an illustrative model, using the mass, first-moment and inertia definitions in the supplied Chapter 2 material. It is not a measured aircraft component.</p>
+  </section>
+
+  <div class="card wide"><h2>See the idea explained</h2><p><a href="https://www.youtube.com/watch?v=60e4hdCi1D4&amp;t=870s">MIT OpenCourseWare: Applications — Mass and Average Value</a></p><p class="sub">Listen for how density multiplied by a tiny area gives a tiny mass. Then ask: what changes when the density is not uniform?</p><p class="sub"><a href="https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/resources/clip-applications-mass-and-average-value/">Open the official MIT clip page</a> · From Denis Auroux’s Lecture 17, starting at 14:30 in the full lecture.</p></div>
+  <footer class="footer"><div class="links"><a href="https://waelkhateeb.github.io/teaching.html">Teaching resources</a><a href="https://waelkhateeb.github.io/partial-differentiation-lab.html">Revisit the partial differentiation lab</a></div><p>Lecture 3 · Double Integrals · Engineering Mathematics 2 · EA201MTE</p><p>Use the controls to make a prediction, test it, then explain the result. The interactive calculations and diagrams run in this page after loading; the linked video and other resources need a connection.</p></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=(v,n=3)=>Number(v).toLocaleString('en-GB',{minimumFractionDigits:n,maximumFractionDigits:n});
+const val=id=>Number($(id).value);
+const mi=s=>'<mi>'+s+'</mi>', mn=s=>'<mn>'+s+'</mn>', mo=s=>'<mo>'+s+'</mo>', mt=s=>'<mtext>'+s+'</mtext>';
+const pow=(a,b)=>'<msup>'+a+b+'</msup>', frac=(a,b)=>'<mfrac><mrow>'+a+'</mrow><mrow>'+b+'</mrow></mfrac>';
+const integral=(low,high)=>'<msubsup><mo>∫</mo><mrow>'+low+'</mrow><mrow>'+high+'</mrow></msubsup>';
+const math=(s,label='')=>'<math'+(label?' aria-label="'+label+'"':'')+'>'+s+'</math>';
+const diff=v=>'<mspace width=".15em"/><mi mathvariant="normal">d</mi>'+mi(v);
+const poly=(ps,fill,stroke='#17659b',w=1)=>'<polygon points="'+ps.map(p=>p.map(v=>v.toFixed(2)).join(',')).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+const line=(a,b,color='#456278',w=1,dash='')=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+color+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+const text=(x,y,t,opts='')=>'<text x="'+x+'" y="'+y+'" fill="#12344d" font-family="system-ui,sans-serif" font-size="16" '+opts+'>'+t+'</text>';
+const path=(ps,color='#17659b',w=2)=>'<polyline points="'+ps.map(p=>p.map(v=>v.toFixed(2)).join(',')).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
+const circle=(x,y,r,fill,stroke='#082c50')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>';
+const svg=(id,title,desc,body,height=500)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 '+height+'" role="img" aria-labelledby="'+id+'-title '+id+'-desc"><title id="'+id+'-title">'+title+'</title><desc id="'+id+'-desc">'+desc+'</desc>'+body+'</svg>';
+const rhoColor=t=>{t=Math.max(0,Math.min(1,t));return 'rgb('+Math.round(218-207*t)+','+Math.round(238-163*t)+','+Math.round(250-129*t)+')';};
+const modules=['volume','regions','mass'];
+function selectModule(name,focus=false,updateHash=true){
+  if(name==='inertia'){$('weight-view').value='inertia';name='mass';updateMass();}
+  if(!modules.includes(name))name='volume';
+  modules.forEach(m=>{$('tab-'+m).setAttribute('aria-selected',String(m===name));$('tab-'+m).tabIndex=m===name?0:-1;$('panel-'+m).hidden=m!==name;});
+  if(focus)$('tab-'+name).focus();
+  if(updateHash && location.hash!=='#'+name)history.replaceState(null,'','#'+name);
+}
+document.querySelectorAll('[data-module]').forEach(b=>{b.addEventListener('click',()=>selectModule(b.dataset.module));b.addEventListener('keydown',e=>{let i=modules.indexOf(b.dataset.module);if(e.key==='ArrowRight')i=(i+1)%3;else if(e.key==='ArrowLeft')i=(i+2)%3;else if(e.key==='Home')i=0;else if(e.key==='End')i=2;else return;e.preventDefault();selectModule(modules[i],true);});});
+window.addEventListener('hashchange',()=>{const name=location.hash.slice(1);if(modules.includes(name)||name==='inertia')selectModule(name,false,false);});
+document.querySelectorAll('[data-reveal]').forEach(b=>b.addEventListener('click',()=>{const p=$(b.dataset.reveal);p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));b.textContent=p.hidden?'Reveal the reasoning':'Hide the reasoning';}));
+
+function volumeValues(n,k,sample){
+  const dx=3/n,dy=2/n,offset=sample==='mid'?.5:sample==='right'?1:0;
+  let sum=0;for(let i=0;i<n;i++)for(let j=0;j<n;j++)sum+=k*(4-((j+offset)*dy)**2)*dx*dy;
+  return {n,k,dx,dy,sum,exact:16*k,error:sum-16*k,offset};
+}
+function updateVolume(){
+  const d=volumeValues(val('mesh'),val('height-scale'),$('sample').value);
+  $('mesh-out').textContent=d.n+' × '+d.n;$('height-scale-out').textContent=fmt(d.k,1);
+  $('volume-sum').textContent=fmt(d.sum)+' m³';$('volume-exact').textContent=fmt(d.exact)+' m³';
+  $('volume-error').textContent=(d.error>=0?'+':'−')+fmt(Math.abs(d.error))+' m³';
+  $('volume-relative').textContent=(d.error>=0?'Overestimate':'Underestimate')+' · '+fmt(Math.abs(d.error)/d.exact*100,2)+'%';
+  $('cell-detail').textContent=(d.n*d.n)+' cells · each ΔA = '+fmt(d.dx*d.dy,4)+' m²';
+  const k=mn(fmt(d.k,1));
+  $('volume-integral').innerHTML=math(integral(mn(0),mn(3))+integral(mn(0),mn(2))+k+mo('(')+mn(4)+mo('−')+pow(mi('y'),mn(2))+mo(')')+diff('y')+diff('x')+mo('=')+mn(fmt(d.exact,2)));
+  $('volume-inner').textContent='Every x cross-section has area '+fmt(16*d.k/3)+' m². Multiply by the 3 m length to get the exact volume.';
+  const P=(x,y,z)=>[92+106*x+55*y,412+21*x-38*y-39*z];let b='';
+  b+=poly([P(0,0,0),P(3,0,0),P(3,2,0),P(0,2,0)],'#d9ebf8','#87aac1');
+  for(let i=0;i<=d.n;i++)b+=line(P(i*d.dx,0,0),P(i*d.dx,2,0),'#9ab6c8',.6);
+  for(let j=0;j<=d.n;j++)b+=line(P(0,j*d.dy,0),P(3,j*d.dy,0),'#9ab6c8',.6);
+  const cells=[];for(let i=0;i<d.n;i++)for(let j=0;j<d.n;j++)cells.push({i,j,depth:i/d.n-j/d.n});cells.sort((a,b)=>a.depth-b.depth);
+  for(const {i,j} of cells){const x=i*d.dx,y=j*d.dy,h=d.k*(4-((j+d.offset)*d.dy)**2),x1=x+d.dx,y1=y+d.dy;
+    if(h<1e-12)continue;
+    b+=poly([P(x,y,0),P(x1,y,0),P(x1,y,h),P(x,y,h)],'#70afd1','#426e8b',.45);
+    b+=poly([P(x1,y,0),P(x1,y1,0),P(x1,y1,h),P(x1,y,h)],'#4a91b7','#426e8b',.45);
+    b+=poly([P(x,y,h),P(x1,y,h),P(x1,y1,h),P(x,y1,h)],'#c4e7f7','#426e8b',.45);
+  }
+  if($('surface-visible').checked){
+    for(let i=0;i<=6;i++){const ps=[];for(let j=0;j<=80;j++){const y=2*j/80;ps.push(P(i*.5,y,d.k*(4-y*y)));}b+=path(ps,'#073b61',1.5);}
+    for(let j=0;j<=8;j++){const y=j*.25;b+=line(P(0,y,d.k*(4-y*y)),P(3,y,d.k*(4-y*y)),'#073b61',1.1);}
+  }
+  b+=line(P(0,0,0),P(3.2,0,0),'#082c50',2.3)+line(P(0,0,0),P(0,2.25,0),'#082c50',2.3)+line(P(0,0,0),P(0,0,8.6),'#082c50',2.3);
+  for(let x=0;x<=3;x++){const p=P(x,0,0);b+=line(p,[p[0],p[1]+5],'#082c50',1.5)+text(p[0],p[1]+23,x,'text-anchor="middle"');}
+  for(let y=1;y<=2;y++){const p=P(0,y,0);b+=line(p,[p[0]-5,p[1]],'#082c50',1.5)+text(p[0]-11,p[1]+3,y,'text-anchor="end"');}
+  for(let z=2;z<=8;z+=2){const p=P(0,0,z);b+=line(p,[p[0]-5,p[1]],'#082c50',1.5)+text(p[0]-11,p[1]+5,z,'text-anchor="end"');}
+  b+=text(468,500,'x (m)')+text(204,315,'y (m)')+text(68,59,'z (m)');
+  b+=text(625,35,d.n+' × '+d.n+' cells','text-anchor="end" font-weight="700"');
+  $('volume-figure').innerHTML=svg('volume-svg','Riemann prisms under a curved surface','Rectangular base: x from zero to three metres, y from zero to two metres. The surface height is k times four minus y squared.',b,525);
+  $('volume-caption').textContent='Prism sum '+fmt(d.sum)+' m³; exact volume '+fmt(d.exact)+' m³. '+($('sample').value==='mid'?'Each height is sampled at a cell midpoint.':$('sample').value==='left'?'Each height uses the smaller x and y coordinates of its cell.':'Each height uses the larger x and y coordinates of its cell.');
+}
+['mesh','sample','height-scale','surface-visible'].forEach(id=>$(id).addEventListener('input',updateVolume));
+$('volume-reset').addEventListener('click',()=>{$('mesh').value=6;$('sample').value='mid';$('height-scale').value=1;$('surface-visible').checked=true;updateVolume();});
+
+let vertical=true;
+function regionValues(region,t,vertical){const para=region==='parabola';if(vertical){const x=t*(para?2:1);return {x0:x,x1:x,y0:para?x*x:x,y1:para?4:1,outer:x,lo:para?x*x:x,hi:para?4:1};}const y=t*(para?4:1);return {x0:0,x1:para?Math.sqrt(y):y,y0:y,y1:y,outer:y,lo:0,hi:para?Math.sqrt(y):y};}
+function updateRegions(){
+  const para=$('region').value==='parabola',challenge=$('integrand-mode').value==='challenge',r=regionValues($('region').value,val('slice')/100,vertical);
+  $('vertical').setAttribute('aria-pressed',String(vertical));$('horizontal').setAttribute('aria-pressed',String(!vertical));
+  $('slice-label').textContent='Position of the '+(vertical?'vertical':'horizontal')+' slice';
+  $('slice-out').textContent=(vertical?'x':'y')+' = '+fmt(r.outer,2);
+  $('slice-explanation').innerHTML='<strong>At '+(vertical?'x':'y')+' = '+fmt(r.outer,2)+':</strong> '+(vertical?'y':'x')+' runs from '+fmt(r.lo,2)+' to '+fmt(r.hi,2)+'. Hold '+(vertical?'x':'y')+' fixed while you cross this slice.';
+  const f=challenge?(para?mi('x')+pow(mi('e'),pow(mi('y'),mn(2))):pow(mi('x'),mn(2))+'<msqrt>'+mn(1)+mo('+')+pow(mi('y'),mn(4))+'</msqrt>'):mn(1);
+  const vlo=para?pow(mi('x'),mn(2)):mi('x'),vhi=mn(para?4:1),vouter=mn(para?2:1),hhi=para?'<msqrt>'+mi('y')+'</msqrt>':mi('y');
+  $('vertical-integral').innerHTML=math(integral(mn(0),vouter)+integral(vlo,vhi)+f+diff('y')+diff('x'));
+  $('horizontal-integral').innerHTML=math(integral(mn(0),vhi)+integral(mn(0),hhi)+f+diff('x')+diff('y'));
+  $('vertical-bounds').textContent=para?'0 ≤ x ≤ 2; x² ≤ y ≤ 4.':'0 ≤ x ≤ 1; x ≤ y ≤ 1.';
+  $('horizontal-bounds').textContent=para?'0 ≤ y ≤ 4; 0 ≤ x ≤ √y.':'0 ≤ y ≤ 1; 0 ≤ x ≤ y.';
+  const result=para?frac(mn(16),mn(3)):frac(mn(1),mn(2));
+  $('region-result').innerHTML='<strong>Area of the region: </strong>'+math(result)+' = '+fmt(para?16/3:.5)+' square coordinate units. This area does not change when the order changes.';
+  if(challenge){const inner=para?frac(mi('y'),mn(2))+pow(mi('e'),pow(mi('y'),mn(2))):frac(pow(mi('y'),mn(3)),mn(3))+'<msqrt>'+mn(1)+mo('+')+pow(mi('y'),mn(4))+'</msqrt>';
+    const answer=para?frac(pow(mi('e'),mn(16))+mo('−')+mn(1),mn(4)):frac(mn(2)+'<msqrt>'+mn(2)+'</msqrt>'+mo('−')+mn(1),mn(18));
+    $('order-explanation').innerHTML='<p><strong>Why change the order?</strong> Integrating the displayed source integrand with respect to y first has no elementary antiderivative. Integrating with respect to x first gives:</p><div class="formula smallmath">'+math(inner)+'</div><p>Then use substitution in the outer y integral. The value is '+math(answer)+'. The shaded region stays exactly the same.</p>';
+  }else{$('order-explanation').innerHTML='<p><strong>For area, the integrand is 1.</strong> The vertical inner integral gives '+(para?'4 − x²':'1 − x')+', the slice height. The horizontal inner integral gives '+(para?'√y':'y')+', the slice width. Integrating either expression across its outer range gives the same area.</p>';}
+  const xmax=para?2.4:1.18,ymax=para?4.6:1.18,P=(x,y)=>[75+470*x/xmax,385-335*y/ymax];let b='';
+  const xt=para?[0,.5,1,1.5,2]:[0,.25,.5,.75,1],yt=para?[0,1,2,3,4]:[0,.25,.5,.75,1];
+  for(const x of xt){b+=line(P(x,0),P(x,para?4.3:1.08),'#ccdce7',1);b+=text(P(x,0)[0],410,String(x),'text-anchor="middle"');}
+  for(const y of yt){b+=line(P(0,y),P(para?2.18:1.08,y),'#ccdce7',1);if(y!==0)b+=text(61,P(0,y)[1]+5,String(y),'text-anchor="end"');}
+  const ps=[P(0,0)];for(let j=1;j<=100;j++){const x=(para?2:1)*j/100;ps.push(P(x,para?x*x:x));}ps.push(P(0,para?4:1));
+  b+=poly(ps,'#c8e5f5','#17659b',2.6);
+  b+=line(P(r.x0,r.y0),P(r.x1,r.y1),'#a65200',6);
+  b+=circle(...P(r.x0,r.y0),4,'#ffdf40')+circle(...P(r.x1,r.y1),4,'#ffdf40');
+  b+=line(P(0,0),P(para?2.28:1.1,0),'#082c50',2)+line(P(0,0),P(0,para?4.43:1.1),'#082c50',2);
+  b+=text(555,390,'x')+text(69,45,'y');
+  b+=text(...P(para?.8:.43,para?4.18:1.05),para?'y = 4':'y = 1','font-weight="700"');
+  b+=text(...P(para?1.33:.56,para?1.33:0.44),para?'y = x²':'y = x','font-weight="700"');
+  b+=text(320,452,(vertical?'Vertical slice: dy first':'Horizontal slice: dx first'),'text-anchor="middle" font-weight="700"');
+  $('region-figure').innerHTML=svg('region-svg','Integration region and selected slice',(para?'Region bounded by y equals x squared, y equals four, and x equals zero.':'Triangular region bounded by y equals x, y equals one, and x equals zero.')+' '+(vertical?'Vertical':'Horizontal')+' slice at '+fmt(r.outer,2)+'.',b,475);
+}
+['region','slice','integrand-mode'].forEach(id=>$(id).addEventListener('input',updateRegions));
+$('vertical').addEventListener('click',()=>{vertical=true;updateRegions();});$('horizontal').addEventListener('click',()=>{vertical=false;updateRegions();});
+$('regions-reset').addEventListener('click',()=>{$('region').value='parabola';$('slice').value=50;$('integrand-mode').value='area';vertical=true;updateRegions();});
+
+function massValues(L,H,rho0,g){const mass=rho0*L*H*(1+g/2),My=rho0*H*L*L*(.5+g/3),Mx=rho0*L*H*H*(.5+g/4),Iy=rho0*H*L**3*(1/3+g/4),Ix=rho0*L*H**3*(1/3+g/6);return {L,H,rho0,g,mass,My,Mx,Iy,Ix,xbar:My/mass,ybar:Mx/mass,area:L*H,areaIy:H*L**3/3};}
+function updateMass(){
+  const d=massValues(val('panel-length'),val('panel-height'),val('base-density'),val('density-gradient')),mode=$('weight-view').value;
+  $('panel-length-out').textContent=fmt(d.L,1)+' m';$('panel-height-out').textContent=fmt(d.H,1)+' m';$('base-density-out').textContent=fmt(d.rho0,1)+' kg m⁻²';$('density-gradient-out').textContent=fmt(d.g,1);
+  $('mass-total').textContent=fmt(d.mass)+' kg';$('mass-area').textContent='Panel area '+fmt(d.area,2)+' m²';$('mass-centre').textContent='('+fmt(d.xbar)+', '+fmt(d.ybar)+') m';$('mass-inertia').textContent=fmt(d.Iy)+' kg m²';
+  $('first-moment-values').textContent='Mᵧ = '+fmt(d.My)+' kg m; Mₓ = '+fmt(d.Mx)+' kg m.';
+  $('other-moments').textContent='About the bottom edge: Iₓ = '+fmt(d.Ix)+' kg m². For the y-axis, increasing distance x increases the weight x².';
+  $('area-inertia').textContent='Current area moment: '+fmt(d.areaIy)+' m⁴.';
+  $('mass-reading').innerHTML='<strong>'+(d.g<.001?'Uniform density: the centre of mass coincides with the geometric centre.':'The denser right side pulls the centre of mass to the right.')+'</strong> '+(d.g<.001?'Both coordinates lie halfway across the panel.':'The density has no y-dependence, so the vertical coordinate stays at half the height.');
+  const power=mode==='density'?0:mode==='moment'?1:2,weight=x=>d.rho0*(1+d.g*x/d.L)*x**power,min=weight(0),max=weight(d.L),unit=mode==='density'?'kg m⁻²':mode==='moment'?'kg m⁻¹':'kg',title=mode==='density'?'ρ':mode==='moment'?'xρ':'x²ρ';
+  const P=(x,y)=>[105+90*x,350-90*y];let b='';
+  for(let j=0;j<80;j++){const x0=d.L*j/80,x1=d.L*(j+1)/80,w=weight((x0+x1)/2),t=max-min<1e-10?.3:(w-min)/(max-min);b+=poly([P(x0,0),P(x1,0),P(x1,d.H),P(x0,d.H)],rhoColor(t),'none',0);}
+  b+=poly([P(0,0),P(d.L,0),P(d.L,d.H),P(0,d.H)],'none','#17659b',2);
+  b+=line(P(0,0),P(d.L+.24,0),'#082c50',2.2)+line(P(0,0),P(0,d.H+.28),'#082c50',3);
+  b+=text(105,386,'0','text-anchor="middle"')+text(P(d.L,0)[0],386,fmt(d.L,1),'text-anchor="middle"');
+  b+=text(94,P(0,d.H)[1]+5,fmt(d.H,1),'text-anchor="end"')+text(P(d.L+.24,0)[0]+8,356,'x (m)');
+  b+=text(94,P(0,d.H+.28)[1]-10,'y (m)','text-anchor="end"');
+  const C=P(d.L/2,d.H/2),B=P(d.xbar,d.ybar);
+  b+=line(C,B,'#ffdf40',2,'5 4');b+=poly([[C[0],C[1]-7],[C[0]+7,C[1]],[C[0],C[1]+7],[C[0]-7,C[1]]],'#fff','#082c50',2);b+=circle(B[0],B[1],7,'#ffdf40');
+  b+=text(118,36,'Left edge = y-axis of rotation','font-weight="700"');
+  b+=circle(117,418,6,'#ffdf40')+text(133,423,'Centre of mass');
+  b+=poly([[335,411],[342,418],[335,425],[328,418]],'#fff','#082c50',2)+text(352,423,'Geometric centre');
+  for(let j=0;j<100;j++)b+='<rect x="'+(105+3.6*j)+'" y="449" width="3.7" height="16" fill="'+rhoColor(j/99)+'"/>';
+  b+=text(105,491,fmt(min,2)+' '+unit)+text(465,491,fmt(max,2)+' '+unit,'text-anchor="end"');
+  b+=text(505,462,title,'font-weight="700"');
+  $('mass-figure').innerHTML=svg('mass-svg','Density-weighted panel and centre of mass','A rectangular panel '+fmt(d.L,1)+' metres wide and '+fmt(d.H,1)+' metres high. Density increases with x. Centre of mass at x '+fmt(d.xbar)+' metres and y '+fmt(d.ybar)+' metres. The y-axis is the left edge.',b,510);
+  $('mass-caption').textContent=mode==='density'?'Colour shows density, using the scale below. The yellow point is the centre of mass; the white diamond marks the geometric centre.':(mode==='moment'?'Colour shows xρ, the integrand for the first moment about the left edge.':'Colour shows x²ρ, the integrand for the mass moment of inertia about the left edge.')+' Each coloured value must still be multiplied by a small area dA. The physical panel and its balance point are unchanged by this display choice.';
+}
+['panel-length','panel-height','base-density','density-gradient','weight-view'].forEach(id=>$(id).addEventListener('input',updateMass));
+$('uniform-density').addEventListener('click',()=>{$('density-gradient').value=0;updateMass();});
+$('mass-reset').addEventListener('click',()=>{$('panel-length').value=3;$('panel-height').value=2;$('base-density').value=2;$('density-gradient').value=2;$('weight-view').value='density';updateMass();});
+updateVolume();updateRegions();updateMass();selectModule(location.hash.slice(1),false,false);
+</script>
+</body>
+</html>
